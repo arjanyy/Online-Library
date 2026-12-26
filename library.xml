@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE library SYSTEM "library.dtd">
+<library>
+
+  <members>
+    <member member_id="m1">
+      <name>Arben Hoxha</name>
+      <email>arben.hoxha@example.com</email>
+      <membership_start>2025-01-10</membership_start>
+      <membership_expiry>2026-01-09</membership_expiry>
+      <membership_type>REGULAR</membership_type>
+      <status>ACTIVE</status>
+      <premium_fee>0.00</premium_fee>
+    </member>
+    <member member_id="m2">
+      <name>Elira Berisha</name>
+      <email>elira@example.com</email>
+      <membership_start>2025-02-01</membership_start>
+      <membership_expiry>2026-01-31</membership_expiry>
+      <membership_type>PREMIUM</membership_type>
+      <status>ACTIVE</status>
+      <premium_fee>25.00</premium_fee>
+    </member>
+  </members>
+
+  <authors>
+    <author author_id="a1">
+      <author_name>J.K. Rowling</author_name>
+      <nationality>British</nationality>
+      <year_of_birth>1965</year_of_birth>
+    </author>
+    <author author_id="a2">
+      <author_name>George R.R. Martin</author_name>
+      <nationality>American</nationality>
+      <year_of_birth>1948</year_of_birth>
+    </author>
+  </authors>
+
+  <genres>
+    <genre genre_id="g1"><genre_name>Fantasy</genre_name></genre>
+    <genre genre_id="g2"><genre_name>Programming</genre_name></genre>
+  </genres>
+
+  <books>
+    <book book_id="b1">
+      <title>Harry Potter and the Philosopher's Stone</title>
+      <isbn>9780747532699</isbn>
+      <section>Fantasy</section>
+      <total_copies>5</total_copies>
+      <available_copies>3</available_copies>
+    </book>
+    <book book_id="b2">
+      <title>A Game of Thrones</title>
+      <isbn>9780553103540</isbn>
+      <section>Fantasy</section>
+      <total_copies>4</total_copies>
+      <available_copies>1</available_copies>
+    </book>
+  </books>
+
+  <book_authors>
+    <ba book_id="b1" author_id="a1"/>
+    <ba book_id="b2" author_id="a2"/>
+  </book_authors>
+
+  <book_genres>
+    <bg book_id="b1" genre_id="g1"/>
+    <bg book_id="b2" genre_id="g1"/>
+  </book_genres>
+
+  <loans>
+    <loan loan_id="l1">
+      <loan_date>2025-03-01</loan_date>
+      <due_date>2025-03-15</due_date>
+      <return_date>2025-03-16</return_date>
+      <fine_amount>0.50</fine_amount>
+      <member_ref member_id="m1"/>
+      <book_ref book_id="b1"/>
+    </loan>
+    <loan loan_id="l2">
+      <loan_date>2025-03-20</loan_date>
+      <due_date>2025-04-03</due_date>
+      <fine_amount>0.00</fine_amount>
+      <member_ref member_id="m1"/>
+      <book_ref book_id="b2"/>
+    </loan>
+  </loans>
+
+  <reservations>
+    <reservation reservation_id="r1">
+      <reservation_date>2025-03-10</reservation_date>
+      <status>ACTIVE</status>
+      <notification_sent>0</notification_sent>
+      <member_ref member_id="m2"/>
+      <book_ref book_id="b2"/>
+    </reservation>
+    <reservation reservation_id="r2">
+      <reservation_date>2025-02-20</reservation_date>
+      <status>CLEARED</status>
+      <notification_sent>1</notification_sent>
+      <member_ref member_id="m1"/>
+      <book_ref book_id="b1"/>
+    </reservation>
+  </reservations>
+
+</library>

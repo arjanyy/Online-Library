@@ -1,0 +1,124 @@
+{
+  "members": [
+    {
+      "member_id": 1,
+      "name": "Arben Hoxha",
+      "email": "arben.hoxha@example.com",
+      "membership_start": "2025-01-10",
+      "membership_expiry": "2026-01-09",
+      "membership_type": "REGULAR",
+      "status": "ACTIVE",
+      "premium_fee": 0.0
+    },
+    {
+      "member_id": 2,
+      "name": "Elira Berisha",
+      "email": "elira@example.com",
+      "membership_start": "2025-02-01",
+      "membership_expiry": "2026-01-31",
+      "membership_type": "PREMIUM",
+      "status": "ACTIVE",
+      "premium_fee": 25.0
+    }
+  ],
+  "authors": [
+    {
+      "author_id": 1,
+      "name": "J.K. Rowling",
+      "nationality": "British",
+      "year_of_birth": 1965
+    },
+    {
+      "author_id": 2,
+      "name": "George R.R. Martin",
+      "nationality": "American",
+      "year_of_birth": 1948
+    }
+  ],
+  "genres": [
+    {
+      "genre_id": 1,
+      "name": "Fantasy"
+    },
+    {
+      "genre_id": 2,
+      "name": "Programming"
+    }
+  ],
+  "books": [
+    {
+      "book_id": 1,
+      "title": "Harry Potter and the Philosopher's Stone",
+      "isbn": "9780747532699",
+      "section": "Fantasy",
+      "total_copies": 5,
+      "available_copies": 3
+    },
+    {
+      "book_id": 2,
+      "title": "A Game of Thrones",
+      "isbn": "9780553103540",
+      "section": "Fantasy",
+      "total_copies": 4,
+      "available_copies": 1
+    }
+  ],
+  "book_authors": [
+    {
+      "book_id": 1,
+      "author_id": 1
+    },
+    {
+      "book_id": 2,
+      "author_id": 2
+    }
+  ],
+  "book_genres": [
+    {
+      "book_id": 1,
+      "genre_id": 1
+    },
+    {
+      "book_id": 2,
+      "genre_id": 1
+    }
+  ],
+  "loans": [
+    {
+      "loan_id": 1,
+      "book_id": 1,
+      "member_id": 1,
+      "loan_date": "2025-03-01",
+      "due_date": "2025-03-15",
+      "return_date": "2025-03-16",
+      "fine_amount": 0.5
+    },
+    {
+      "loan_id": 2,
+      "book_id": 2,
+      "member_id": 1,
+      "loan_date": "2025-03-20",
+      "due_date": "2025-04-03",
+      "return_date": null,
+      "fine_amount": 0.0
+    }
+  ],
+  "reservations": [
+    {
+      "reservation_id": 1,
+      "book_id": 2,
+      "member_id": 2,
+      "reservation_date": "2025-03-10",
+      "status": "ACTIVE",
+      "notification_sent": 0
+    },
+    {
+      "reservation_id": 2,
+      "book_id": 1,
+      "member_id": 1,
+      "reservation_date": "2025-02-20",
+      "status": "CLEARED",
+      "notification_sent": 1
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+<!ELEMENT library (members, authors, genres, books, book_authors, book_genres, loans, reservations)>
+
+<!ELEMENT members (member+)>
+<!ELEMENT member (name, email, membership_start, membership_expiry, membership_type, status, premium_fee)>
+<!ATTLIST member member_id ID #REQUIRED>
+
+<!ELEMENT authors (author+)>
+<!ELEMENT author (author_name, nationality, year_of_birth)>
+<!ATTLIST author author_id ID #REQUIRED>
+
+<!ELEMENT genres (genre+)>
+<!ELEMENT genre (genre_name)>
+<!ATTLIST genre genre_id ID #REQUIRED>
+
+<!ELEMENT books (book+)>
+<!ELEMENT book (title, isbn, section, total_copies, available_copies)>
+<!ATTLIST book book_id ID #REQUIRED>
+
+<!ELEMENT book_authors (ba+)>
+<!ELEMENT ba EMPTY>
+<!ATTLIST ba book_id IDREF #REQUIRED author_id IDREF #REQUIRED>
+
+<!ELEMENT book_genres (bg+)>
+<!ELEMENT bg EMPTY>
+<!ATTLIST bg book_id IDREF #REQUIRED genre_id IDREF #REQUIRED>
+
+<!ELEMENT loans (loan+)>
+<!ELEMENT loan (loan_date, due_date, return_date?, fine_amount, member_ref, book_ref)>
+<!ATTLIST loan loan_id ID #REQUIRED>
+<!ELEMENT loan_date (#PCDATA)>
+<!ELEMENT due_date (#PCDATA)>
+<!ELEMENT return_date (#PCDATA)>
+<!ELEMENT fine_amount (#PCDATA)>
+<!ELEMENT member_ref EMPTY>
+<!ATTLIST member_ref member_id IDREF #REQUIRED>
+<!ELEMENT book_ref EMPTY>
+<!ATTLIST book_ref book_id IDREF #REQUIRED>
+
+<!ELEMENT reservations (reservation+)>
+<!ELEMENT reservation (reservation_date, status, notification_sent, member_ref, book_ref)>
+<!ATTLIST reservation reservation_id ID #REQUIRED>
+<!ELEMENT reservation_date (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT notification_sent (#PCDATA)>
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT membership_start (#PCDATA)>
+<!ELEMENT membership_expiry (#PCDATA)>
+<!ELEMENT membership_type (#PCDATA)>
+<!ELEMENT premium_fee (#PCDATA)>
+
+<!ELEMENT author_name (#PCDATA)>
+<!ELEMENT nationality (#PCDATA)>
+<!ELEMENT year_of_birth (#PCDATA)>
+
+<!ELEMENT genre_name (#PCDATA)>
+
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT isbn (#PCDATA)>
+<!ELEMENT section (#PCDATA)>
+<!ELEMENT total_copies (#PCDATA)>
+<!ELEMENT available_copies (#PCDATA)>

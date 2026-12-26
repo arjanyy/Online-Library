@@ -1,0 +1,61 @@
+============================================================
+XPath/XQuery (FINAL v2) - për pyetësorët Q1–Q7 (Pyetesoret.sql)
+============================================================
+
+Q1 (1 tabelë) - status RETURNED / NOT_RETURNED
+XQuery:
+for $s in ("RETURNED","NOT_RETURNED")
+let $c :=
+  if ($s="RETURNED")
+  then count(/library/loans/loan[return_date])
+  else count(/library/loans/loan[not(return_date)])
+where $c > 0
+return <loan_status status="{$s}" total="{$c}"/>
+
+Q2 (2 tabela) - active loans për çdo member
+XQuery:
+for $m in /library/members/member
+let $c := count(/library/loans/loan[member_ref/@member_id = $m/@member_id and not(return_date)])
+where $c >= 1
+return <member_active_loans member="{$m/name}" active="{$c}"/>
+
+Q3 (2 tabela) - sa herë është huazuar secili book
+XQuery:
+for $b in /library/books/book
+let $c := count(/library/loans/loan[book_ref/@book_id = $b/@book_id])
+where $c >= 1
+return <book_times title="{$b/title}" times="{$c}"/>
+
+Q4 (3 tabela) - numri i librave për çdo genre (distinct)
+XQuery:
+for $g in /library/genres/genre
+let $books := distinct-values(/library/book_genres/bg[@genre_id = $g/@genre_id]/@book_id)
+let $c := count($books)
+where $c >= 1
+return <genre_books genre="{$g/genre_name}" num_books="{$c}"/>
+
+Q5 (3 tabela) - numri i librave për çdo author (distinct)
+XQuery:
+for $a in /library/authors/author
+let $books := distinct-values(/library/book_authors/ba[@author_id = $a/@author_id]/@book_id)
+let $c := count($books)
+where $c >= 1
+return <author_books author="{$a/author_name}" num_books="{$c}"/>
+
+Q6 (3 tabela) - shuma e fines për çdo member
+XQuery:
+for $m in /library/members/member
+let $sum := sum(/library/loans/loan[member_ref/@member_id = $m/@member_id]/fine_amount/xs:decimal(.))
+where $sum > 0
+return <member_fines member="{$m/name}" total="{$sum}"/>
+
+Q7 (>3 tabela) - raport mujor sipas genre (YEAR-MONTH)
+XQuery (i thjeshtuar, por me logjikë group-by për (ym, genre)):
+let $months := distinct-values(for $l in /library/loans/loan return substring($l/loan_date, 1, 7))
+for $ym in $months
+for $g in /library/genres/genre
+let $bookIds := distinct-values(/library/book_genres/bg[@genre_id=$g/@genre_id]/@book_id)
+let $c := count(/library/loans/loan[starts-with(loan_date, $ym) and book_ref/@book_id = $bookIds])
+where $c > 0
+order by $ym, $g/genre_name
+return <monthly_genre ym="{$ym}" genre="{$g/genre_name}" total_loans="{$c}"/>
